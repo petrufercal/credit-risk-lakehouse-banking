@@ -1,0 +1,48 @@
+# macOS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Jupyter / Databricks local artifacts
+.ipynb_checkpoints/
+.databricks/
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+*.token
+
+# Large or private data should not be committed
+data/raw/
+data/processed/
+data/external/
+*.parquet
+*.delta
+*.db
+*.sqlite
+*.xlsx
+*.xls
+
+# Keep small synthetic sample CSV files for local demos
+!data/sample/*.csv
+
+# Model and experiment artifacts
+models/
+mlruns/
+artifacts/
+
+# Power BI exports can be large or local-only
+*.pbix
+*.pbit
