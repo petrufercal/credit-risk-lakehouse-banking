@@ -38,6 +38,10 @@ def add_credit_risk_features(df: pd.DataFrame) -> pd.DataFrame:
     validate_required_columns(df)
     data = df.copy()
 
+    if "observation_date" in data.columns:
+        data["observation_date"] = pd.to_datetime(data["observation_date"], errors="coerce")
+        data["vintage_month"] = data["observation_date"].dt.to_period("M").astype(str)
+
     numeric_columns = [
         "credit_limit",
         "age",

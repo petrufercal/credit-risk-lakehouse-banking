@@ -5,6 +5,8 @@ The first version uses a simplified UCI Default of Credit Card Clients schema.
 | Column | Description |
 | --- | --- |
 | `client_id` | Unique customer or account identifier. |
+| `observation_date` | Synthetic portfolio observation date. Used for monthly trend analysis. |
+| `vintage_month` | Year-month derived from `observation_date`, such as `2025-01`. |
 | `credit_limit` | Approved credit limit. |
 | `gender_code` | Encoded gender from source dataset. |
 | `education_code` | Encoded education level from source dataset. |

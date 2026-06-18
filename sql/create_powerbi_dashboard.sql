@@ -1,11 +1,13 @@
 -- Final Power BI export table.
 -- This table contains only fields needed for dashboarding and portfolio review.
 
-CREATE OR REPLACE TABLE workspace.default.gold_powerbi_dashboard
-USING DELTA
-AS
+DROP TABLE IF EXISTS workspace.default.gold_powerbi_dashboard;
+
+CREATE TABLE workspace.default.gold_powerbi_dashboard AS
 SELECT
     client_id,
+    observation_date,
+    vintage_month,
     credit_limit,
     gender_code,
     education_code,

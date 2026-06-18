@@ -14,7 +14,15 @@ data/
 
 Do not commit real customer data, company exports, credentials, or large public datasets.
 
-The first local demo uses:
+The recommended local and Databricks demo uses:
+
+```text
+data/sample/credit_card_default_1y_3650.csv
+```
+
+This file is synthetic and contains 3,650 rows across one full year.
+
+The tiny starter file is:
 
 ```text
 data/sample/credit_card_default_sample.csv

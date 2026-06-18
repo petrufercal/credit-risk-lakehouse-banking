@@ -1,8 +1,8 @@
 -- Databricks SQL notebook: IFRS 9-style Expected Credit Loss.
 
-CREATE OR REPLACE TABLE workspace.default.gold_ifrs9_ecl
-USING DELTA
-AS
+DROP TABLE IF EXISTS workspace.default.gold_ifrs9_ecl;
+
+CREATE TABLE workspace.default.gold_ifrs9_ecl AS
 WITH ecl_base AS (
     SELECT
         *,

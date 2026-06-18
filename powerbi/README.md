@@ -39,12 +39,14 @@ Recommended visuals:
 - Card: Total Expected Credit Loss
 - Card: Average PD
 - Card: Default Rate
+- Line chart: Expected Credit Loss by Vintage Month
 - Bar chart: Exposure by Risk Band
 - Donut chart: Clients by IFRS 9 Stage
 
 Recommended fields:
 
 - `client_id`
+- `vintage_month`
 - `exposure_at_default`
 - `expected_credit_loss`
 - `probability_of_default`

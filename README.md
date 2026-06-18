@@ -72,7 +72,17 @@ credit-risk-lakehouse-banking/
 
 ## Starter Dataset
 
-The first version uses the UCI Default of Credit Card Clients schema because it is simple enough for a first banking analytics project. This repo includes a tiny synthetic sample in `data/sample/credit_card_default_sample.csv` so the local Python scripts can run without downloading real data.
+The first version uses a synthetic dataset based on the UCI Default of Credit Card Clients schema because it is simple enough for a first banking analytics project.
+
+The recommended file for Databricks upload is:
+
+```text
+data/sample/credit_card_default_1y_3650.csv
+```
+
+It contains 3,650 synthetic rows: 10 records per day across the full year 2025. This makes the project better for Databricks and Power BI because we can analyze portfolio risk by month.
+
+The smaller file `data/sample/credit_card_default_sample.csv` is kept only as a tiny learning sample.
 
 Do not upload private company data, customer data, credentials, or large raw datasets to this repository.
 
@@ -90,7 +100,7 @@ python src/train_model.py
 The training script reads:
 
 ```text
-data/sample/credit_card_default_sample.csv
+data/sample/credit_card_default_1y_3650.csv
 ```
 
 and writes:
@@ -153,6 +163,7 @@ This project demonstrates practical banking analytics work:
 - default risk modelling
 - exposure and expected loss calculation
 - risk band segmentation
+- monthly portfolio trends
 - data quality controls
 - management reporting
 - explainable model outputs

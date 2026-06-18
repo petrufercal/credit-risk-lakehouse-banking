@@ -98,6 +98,8 @@ def train(input_path: Path, output_path: Path) -> None:
 
     output_columns = [
         "client_id",
+        "observation_date",
+        "vintage_month",
         "credit_limit",
         "age",
         "default_flag",
@@ -111,6 +113,7 @@ def train(input_path: Path, output_path: Path) -> None:
         "recent_delinquency_flag",
         "recommended_action",
     ]
+    output_columns = [column for column in output_columns if column in scored.columns]
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     scored[output_columns].to_csv(output_path, index=False)
@@ -121,7 +124,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Train a simple PD model.")
     parser.add_argument(
         "--input",
-        default="data/sample/credit_card_default_sample.csv",
+        default="data/sample/credit_card_default_1y_3650.csv",
         help="Input CSV file.",
     )
     parser.add_argument(

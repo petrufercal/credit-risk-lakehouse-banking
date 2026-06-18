@@ -1,10 +1,12 @@
 -- Databricks SQL notebook: Gold feature engineering.
 
-CREATE OR REPLACE TABLE workspace.default.gold_credit_risk_features
-USING DELTA
-AS
+DROP TABLE IF EXISTS workspace.default.gold_credit_risk_features;
+
+CREATE TABLE workspace.default.gold_credit_risk_features AS
 SELECT
     client_id,
+    observation_date,
+    date_format(observation_date, 'yyyy-MM') AS vintage_month,
     credit_limit,
     gender_code,
     education_code,

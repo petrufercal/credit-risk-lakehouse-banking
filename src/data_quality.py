@@ -53,6 +53,16 @@ def run_quality_checks(df: pd.DataFrame) -> pd.DataFrame:
             )
         )
 
+    if "observation_date" in df.columns:
+        parsed_dates = pd.to_datetime(df["observation_date"], errors="coerce")
+        results.append(
+            _result(
+                "observation_date_valid",
+                parsed_dates.isna().sum(),
+                "Observation date should be a valid date.",
+            )
+        )
+
     if "default_flag" in df.columns:
         invalid_default = ~df["default_flag"].isin([0, 1])
         results.append(

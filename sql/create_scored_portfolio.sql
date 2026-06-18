@@ -1,9 +1,9 @@
 -- Placeholder scored portfolio.
 -- Later, replace the heuristic PD with model output from Python or MLflow.
 
-CREATE OR REPLACE TABLE workspace.default.gold_credit_risk_scored
-USING DELTA
-AS
+DROP TABLE IF EXISTS workspace.default.gold_credit_risk_scored;
+
+CREATE TABLE workspace.default.gold_credit_risk_scored AS
 WITH base AS (
     SELECT
         *,
