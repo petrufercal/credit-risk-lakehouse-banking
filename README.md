@@ -125,10 +125,22 @@ Use the scripts in `notebooks/` and `sql/` inside Databricks Free Edition:
 
 This project is designed for a Mac workflow. Power BI Desktop is not required for the first version. Use Power BI Service in the browser:
 
-- upload the final CSV or Excel file
+- connect directly to the Databricks SQL Warehouse or upload the final CSV/Excel file
 - create a semantic model
 - build report pages for Executive Overview, Risk Segmentation, IFRS 9 ECL, and Management Actions
 - save screenshots in `powerbi/screenshots/`
+
+### Executive Overview Dashboard
+
+The first Power BI page connects to the Databricks table:
+
+```text
+workspace.default.gold_powerbi_dashboard
+```
+
+It summarizes total clients, total exposure, expected credit loss, average Probability of Default, default rate, IFRS 9 stage distribution, expected credit loss by risk band, and monthly ECL trend.
+
+![Executive Overview](powerbi/screenshots/01_executive_overview.png)
 
 ## KNIME Role
 
@@ -142,7 +154,7 @@ These tools are included as learning and screening signals:
 - MLflow: planned experiment tracking for model training
 - Terraform: demonstrative enterprise Databricks provisioning concept
 
-The base project should work first. Advanced tooling can be added after the pipeline is understandable.
+The base project works first through Python, Databricks SQL, and Power BI. Advanced tooling can be added after the pipeline is understandable.
 
 ## Expected Outputs
 
